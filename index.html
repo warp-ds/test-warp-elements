@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Test Warp Elements</title>
+
+
+
+  <link rel="stylesheet" href="https://assets.finn.no/pkg/@warp-ds/elements/2.8.2-next.5/styles.css" />
+  <script src="https://assets.finn.no/pkg/@warp-ds/elements/2.8.2-next.5/index.js" type="module"></script>
+
+  <link rel="preload" href="https://assets.finn.no/pkg/@warp-ds/fonts/v1/FINNTypeAlleTegn-Light.woff2" as="font"
+    type="font/woff2" crossorigin="">
+  <link rel="preload" href="https://assets.finn.no/pkg/@warp-ds/fonts/v1/FINNTypeAlleTegn-Medium.woff2" as="font"
+    type="font/woff2" crossorigin="">
+
+  <link href="https://assets.finn.no/pkg/@warp-ds/fonts/~1/finn-no.css" rel="stylesheet" crossorigin />
+  <!-- <link href="https://assets.finn.no/pkg/@warp-ds/fonts/v1/dba-dk.css" rel="stylesheet" crossorigin />
+        <link href="https://assets.finn.no/pkg/@warp-ds/fonts/v1/blocket-se.css" rel="stylesheet" crossorigin />
+        <link href="https://assets.finn.no/pkg/@warp-ds/fonts/v1/tori-fi.css" rel="stylesheet" crossorigin />
+        <link href="https://assets.finn.no/pkg/@warp-ds/fonts/v1/vend-com.css" rel="stylesheet" crossorigin />
+        <link href="https://assets.finn.no/pkg/@warp-ds/fonts/v1/neutral-com.css" rel="stylesheet" crossorigin /> -->
+
+  <link href="https://assets.finn.no/pkg/@warp-ds/css/~2/tokens/finn-no.css" rel="stylesheet" crossorigin />
+  <link href="https://assets.finn.no/pkg/@warp-ds/css/~2/resets.css" rel="stylesheet" crossorigin />
+  <!--
+      Note: This page is a manual showcase.
+      Right now I only have enough context to add examples for <w-button>.
+      If you paste the list of component tag names from packages/* (or point me at the exports index),
+      I can populate the remaining sections with one example per component.
+
+      ok, create one example below for each of these components (found in the elements repo):
+
+      'packages/affix/index.ts',
+    'packages/alert/index.ts',
+    'packages/attention/index.ts',
+    'packages/badge/index.ts',
+    'packages/box/index.ts',
+    'packages/breadcrumbs/index.ts',
+    'packages/button/index.ts',
+    'packages/card/index.ts',
+    'packages/expandable/index.ts',
+    'packages/pill/index.ts',
+    'packages/select/index.ts',
+    'packages/textfield/index.ts',
+    'packages/modal/index.ts',
+    'packages/modal/modal-*.ts',
+    'packages/toast/toast*.js',
+    'packages/toast/toast.ts',
+    'packages/toast/index.ts',
+    'packages/toast/toast-container.ts',
+    'packages/datepicker/index.ts',
+    'packages/datepicker/datepicker.ts',
+    'packages/link/index.ts',
+
+    // unreleased
+    'packages/combobox/index.ts',
+    'packages/deadtoggle/index.ts',
+    'packages/pageindicator/index.ts',
+    'packages/pagination/index.ts',
+    'packages/radio/radio*.ts',
+    'packages/checkbox/checkbox.ts',
+    'packages/checkbox/checkbox-group.ts',
+    'packages/slider/slider.ts',
+    'packages/slider/slider-thumb.ts',
+    'packages/stepindicator/index.ts',
+    'packages/switch/index.ts',
+    'packages/tabs/tab.ts',
+    'packages/tabs/tabs.ts',
+    'packages/textarea/textarea.ts',
+
+      
+    -->
+
+  <style>
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      margin: 24px;
+      line-height: 1.4;
+    }
+
+    h1 {
+      margin: 0 0 16px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(520px, 1fr));
+      gap: 16px;
+    }
+
+    section {
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      padding: 16px;
+    }
+
+    section>h2 {
+      margin: 0 0 12px;
+      font-size: 16px;
+    }
+
+    .row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .col {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .w-full {
+      width: 100%;
+    }
+
+    code {
+      background: #f6f6f6;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    .note {
+      font-size: 13px;
+      color: #444;
+    }
+  </style>
+</head>
+
+<body class="warp-cloak">
+  <h1>Warp Elements: component showcase</h1>
+  <p class="note">
+    This page renders one basic example per component listed in the elements repo (see comment in
+
+    <head>).
+  </p>
+
+  <div class="grid">
+    <!-- Button -->
+    <section>
+      <h2>&lt;w-button&gt;</h2>
+      <div class="col">
+        <div class="row">
+          <w-button variant="primary">Primary</w-button>
+          <w-button variant="secondary">Secondary</w-button>
+          <w-button variant="negative">Negative</w-button>
+          <w-button variant="utility">Utility</w-button>
+          <w-button variant="link">Link style</w-button>
+        </div>
+
+        <div class="row">
+          <w-button variant="primary" small>Primary small</w-button>
+          <w-button quiet>Quiet secondary</w-button>
+          <w-button quiet variant="negative">Quiet negative</w-button>
+        </div>
+
+        <div class="row">
+          <w-button href="https://google.no">Rendered as &lt;a&gt; via href</w-button>
+          <w-button variant="primary" loading="">Loading</w-button>
+        </div>
+
+        <div class="w-full">
+          <w-button full-width variant="primary">Full width</w-button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Affix -->
+    <section>
+      <h2>&lt;w-affix&gt;</h2>
+      <div class="col">
+        <p class="note">Assumes tag name follows the package name: <code>w-affix</code>.</p>
+        <w-textfield label="Search" placeholder="Type to search" help-text="This is a textfield with affixes">
+          <w-affix label="kr" slot="prefix"></w-affix>
+          <w-affix label="kr" slot="suffix"></w-affix>
+        </w-textfield>
+
+      </div>
+    </section>
+
+    <!-- Alert -->
+    <section>
+      <h2>&lt;w-alert&gt;</h2>
+      <div class="col">
+        <p class="note">Basic alert with text content.</p>
+        <w-alert show>
+          <p>This is an alert message</p>
+        </w-alert>
+      </div>
+    </section>
+
+    <!-- Attention -->
+    <section>
+      <h2>&lt;w-attention&gt;</h2>
+      <div class="col">
+        <w-attention id="accessible-attention" placement="right" popover show>
+          <div slot="message">
+            <p>its a pop!</p>
+          </div>
+          <w-button aria-details="aria-content" id="accessible-target" slot="target" variant="secondary">
+            Popover
+          </w-button>
+        </w-attention>
+      </div>
+    </section>
+
+    <!-- Badge -->
+    <section>
+      <h2>&lt;w-badge&gt;</h2>
+      <div class="row">
+        <w-badge>Badge</w-badge>
+      </div>
+    </section>
+
+    <!-- Box -->
+    <section>
+      <h2>&lt;w-box&gt;</h2>
+      <w-box bordered neutral bleed>
+        <h3>Box Content</h3>
+        <p>This is content inside a box component.</p>
+      </w-box>
+    </section>
+
+    <!-- Breadcrumbs -->
+    <section>
+      <h2>&lt;w-breadcrumbs&gt;</h2>
+      <w-breadcrumbs>
+        <a href="#">Home</a>
+        <a href="#">Category</a>
+        <span aria-current="page">Page</span>
+      </w-breadcrumbs>
+    </section>
+
+    <!-- Card -->
+    <section>
+      <h2>&lt;w-card&gt;</h2>
+      <w-card>
+        <div style="padding: 16px;">
+          <h3>Card Title</h3>
+          <p>This is card content with some example text.</p>
+        </div>
+      </w-card>
+    </section>
+
+    <!-- Expandable -->
+    <section>
+      <h2>&lt;w-expandable&gt;</h2>
+      <w-expandable title="Im expanded" expanded box animated>
+        <p>This is the expandable content that can be shown or hidden.</p>
+        <p>It can contain multiple paragraphs and other elements.</p>
+      </w-expandable>
+    </section>
+
+    <!-- Pill -->
+    <section>
+      <h2>&lt;w-pill&gt;</h2>
+      <div class="row">
+        <w-pill>Pill</w-pill>
+      </div>
+    </section>
+
+    <!-- Select -->
+    <section>
+      <h2>&lt;w-select&gt;</h2>
+      <w-select label="Choose one" help-text="This is a select component">
+        <option value="a">Option A</option>
+        <option value="b">Option B</option>
+        <option value="c">Option C</option>
+      </w-select>
+    </section>
+
+    <!-- Textfield -->
+    <section>
+      <h2>&lt;w-textfield&gt;</h2>
+      <w-textfield label="Your name" placeholder="Type here" help-text="This is a textfield component"></w-textfield>
+    </section>
+
+    <!-- Textarea -->
+    <section>
+      <h2>&lt;w-textarea&gt;</h2>
+      <w-textarea label="Message" placeholder="Write something"></w-textarea>
+    </section>
+
+    <!-- Link -->
+    <section>
+      <h2>&lt;w-link&gt;</h2>
+      <div class="row">
+        <w-link href="https://warp-ds.github.io/">Warp link</w-link>
+      </div>
+    </section>
+
+    <!-- Modal -->
+    <section>
+      <h2>&lt;w-modal&gt;</h2>
+      <div class="col">
+        <div class="row">
+          <w-button id="open-modal" variant="secondary" small>Open modal</w-button>
+        </div>
+        <w-modal id="demo-modal" aria-label="Demo modal">
+          <w-modal-header title="my modal" slot="header"></w-modal-header>
+          <div class="col" slot="content">
+            <div>Modal content</div>
+            <div class="row">
+              <w-button id="close-modal" variant="secondary" small>Close</w-button>
+            </div>
+          </div>
+        </w-modal>
+      </div>
+    </section>
+
+    <!-- Toast / Toast container -->
+    <section>
+      <h2>&lt;w-toast-container&gt; / &lt;w-toast&gt;</h2>
+      <div class="col">
+        <div class="row">
+          <w-button small id="toast-btn"> See Error Example </w-button>
+        </div>
+        <script type="module">
+          import { toast } from 'https://assets.finn.no/pkg/@warp-ds/elements/2.8.2-next.5/api.js';
+
+          document.getElementById('toast-btn')?.addEventListener('click', () => {
+            toast('message goes here', { type: 'error', canclose: true })
+          });
+        </script>
+      </div>
+    </section>
+
+    <!-- Datepicker -->
+    <section>
+      <h2>&lt;w-datepicker&gt;</h2>
+      <w-datepicker label="Pick a date"></w-datepicker>
+    </section>
+
+    <!-- Combobox -->
+    <section>
+      <h2>&lt;w-combobox&gt;</h2>
+      <w-combobox placeholder="Search">
+        <option value="one">One</option>
+        <option value="two">Two</option>
+        <option value="three">Three</option>
+      </w-combobox>
+      <script>
+        const combobox = document.querySelector('w-combobox');
+        combobox.options = [
+          { value: 'one', label: 'One' },
+          { value: 'two', label: 'Two' },
+          { value: 'three', label: 'Three' },
+        ];
+        combobox.addEventListener('w-change', (event) => {
+          console.log('Combobox changed to:', event.detail.value);
+        });
+      </script>
+    </section>
+
+    <!-- Dead toggle -->
+    <section>
+      <h2>&lt;w-dead-toggle&gt;</h2>
+      <w-dead-toggle>Dead toggle</w-dead-toggle>
+    </section>
+
+    <!-- Page indicator -->
+    <section>
+      <h2>&lt;w-page-indicator&gt;</h2>
+      <w-page-indicator page-count="5" selected-page="1"></w-page-indicator>
+    </section>
+
+    <!-- Pagination -->
+    <section>
+      <h2>&lt;w-pagination&gt;</h2>
+      <w-pagination current-page-number="2" pages="5"></w-pagination>
+
+      <w-pagination base-url="/search?page=" pages="5" current-page="1"></w-pagination>
+
+      <w-pagination base-url="/search?page=" pages="10" current-page="5">
+      </w-pagination>
+
+      <w-pagination base-url="/products?page=" pages="5" current-page="1"></w-pagination>
+
+      <w-pagination base-url="/search?page=" pages="7" current-page="4"></w-pagination>
+
+      <w-pagination base-url="/search?page=" pages="50" current-page="25" visible-pages="5"></w-pagination>
+
+      <w-pagination id="controlled-pagination" base-url="/search?page=" pages="10" current-page="1"></w-pagination>
+      <script type="module">
+        const pagination = document.querySelector('#controlled-pagination');
+
+        // Change to page 5 programmatically
+        pagination.setAttribute('current-page', '6');
+      </script>
+    </section>
+
+    <!-- Radio -->
+    <section>
+      <h2>&lt;w-radio&gt;</h2>
+      <div class="col">
+        <w-radio name="demo-radio" value="a">Radio A</w-radio>
+        <w-radio name="demo-radio" value="b">Radio B</w-radio>
+      </div>
+    </section>
+
+    <!-- Checkbox -->
+    <section>
+      <h2>&lt;w-checkbox&gt; / &lt;w-checkbox-group&gt;</h2>
+      <w-checkbox-group label="Pick some">
+        <w-checkbox value="a">A</w-checkbox>
+        <w-checkbox value="b">B</w-checkbox>
+        <w-checkbox value="c">C</w-checkbox>
+      </w-checkbox-group>
+    </section>
+
+    <!-- Slider -->
+    <section>
+      <h2>&lt;w-slider&gt; / &lt;w-slider-thumb&gt;</h2>
+      <w-slider label="Volume" min="0" max="100">
+        <w-slider-thumb name="volume"></w-slider-thumb>
+      </w-slider>
+    </section>
+
+    <!-- Step indicator -->
+    <section>
+      <h2>&lt;w-step-indicator&gt;</h2>
+      <w-step-indicator>
+        <w-step completed>
+          <h4>Setup</h4>
+          <p>Account created</p>
+        </w-step>
+        <w-step completed>
+          <h4>Profile</h4>
+          <p>Information added</p>
+        </w-step>
+        <w-step active>
+          <h4>Payment</h4>
+          <p>Add payment method</p>
+        </w-step>
+        <w-step>
+          <h4>Done</h4>
+          <p>Complete setup</p>
+        </w-step>
+      </w-step-indicator>
+
+
+
+      <w-step-indicator>
+        <w-step completed>
+          <h4>Step one</h4>
+          <p>This step is completed</p>
+        </w-step>
+        <w-step active>
+          <h4>Step two</h4>
+          <p>This is the current step</p>
+        </w-step>
+        <w-step>
+          <h4>Step three</h4>
+          <p>This step is upcoming</p>
+        </w-step>
+      </w-step-indicator>
+
+      <w-step-indicator horizontal>
+        <w-step completed>
+          <h4>Step 1</h4>
+          <p>Completed</p>
+        </w-step>
+        <w-step active>
+          <h4>Step 2</h4>
+          <p>In progress</p>
+        </w-step>
+        <w-step>
+          <h4>Step 3</h4>
+          <p>Upcoming</p>
+        </w-step>
+      </w-step-indicator>
+
+      <w-step-indicator right>
+        <w-step completed>
+          <h4>Step one</h4>
+          <p>Completed step</p>
+        </w-step>
+        <w-step active>
+          <h4>Step two</h4>
+          <p>Current step</p>
+        </w-step>
+        <w-step>
+          <h4>Step three</h4>
+          <p>Next step</p>
+        </w-step>
+      </w-step-indicator>
+
+      <w-step-indicator>
+        <w-step>
+          <h4>Step one</h4>
+          <p>Not active</p>
+        </w-step>
+        <w-step active>
+          <h4>Step two</h4>
+          <p>This step is active</p>
+        </w-step>
+        <w-step>
+          <h4>Step three</h4>
+          <p>Not active</p>
+        </w-step>
+      </w-step-indicator>
+
+      <w-step-indicator>
+        <w-step completed>
+          <h4>Step one</h4>
+          <p>This step is completed</p>
+        </w-step>
+        <w-step completed>
+          <h4>Step two</h4>
+          <p>This step is also completed</p>
+        </w-step>
+        <w-step active>
+          <h4>Step three</h4>
+          <p>Current step</p>
+        </w-step>
+      </w-step-indicator>
+
+      <w-step-indicator id="controlled-steps">
+        <w-step>
+          <h4>Step one</h4>
+          <p>First step</p>
+        </w-step>
+        <w-step>
+          <h4>Step two</h4>
+          <p>Second step</p>
+        </w-step>
+        <w-step>
+          <h4>Step three</h4>
+          <p>Third step</p>
+        </w-step>
+      </w-step-indicator>
+      <script type="module">
+        const stepIndicator = document.querySelector('#controlled-steps');
+        const steps = stepIndicator.querySelectorAll('w-step');
+
+        // Set initial state: first step completed, second active
+        steps[0].completed = true;
+        steps[1].active = true;
+      </script>
+
+    </section>
+
+    <!-- Switch -->
+    <section>
+      <h2>&lt;w-switch&gt;</h2>
+      <w-switch>Switch</w-switch>
+    </section>
+
+    <!-- Tabs -->
+    <section>
+      <h2>&lt;w-tabs&gt; / &lt;w-tab&gt;</h2>
+      <w-tabs>
+        <w-tab for="tab1" slot="tabs">Tab 1</w-tab>
+        <w-tab for="tab2" slot="tabs">Tab 2</w-tab>
+        <w-tab for="tab3" slot="tabs">Tab 3</w-tab>
+        <w-tab-panel id="tab1" slot="panels">Tab 1</w-tab-panel>
+        <w-tab-panel id="tab2" slot="panels">Tab 2</w-tab-panel>
+        <w-tab-panel id="tab3" slot="panels">Tab 3</w-tab-panel>
+      </w-tabs>
+    </section>
+  </div>
+  <script type="module">
+    const byId = (id) => document.getElementById(id);
+
+    // Modal (try common APIs: open/close, show/hide, or `open` property)
+    const modal = byId('demo-modal');
+    byId('open-modal')?.addEventListener('click', () => {
+      const modal = byId('demo-modal');
+      modal?.open?.();
+    });
+    byId('close-modal')?.addEventListener('click', () => {
+      const modal = byId('demo-modal');
+      modal?.close?.();
+    });
+  </script>
+</body>
+
+</html>

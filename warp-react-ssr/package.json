@@ -1,0 +1,24 @@
+{
+  "name": "warp-react-ssr",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build:client": "esbuild src/client.jsx --bundle --format=esm --outfile=public/client.js --sourcemap",
+    "build:client:watch": "esbuild src/client.jsx --bundle --format=esm --outfile=public/client.js --sourcemap --watch",
+    "dev:server": "tsx watch server.js",
+    "dev": "concurrently \"npm:build:client:watch\" \"npm:dev:server\"",
+    "start": "npm run build:client && tsx server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "react-router-dom": "^6.30.1"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "esbuild": "^0.25.4",
+    "tsx": "^4.20.3"
+  }
+}
